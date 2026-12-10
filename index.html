@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini-Estudio Digital de Gab | Portafolio de Animación 2D</title>
+    <meta
+      name="description"
+      content="Explora el mini-estudio interactivo de animación 2D de Gabriela M. Cintrón: tráileres de cortometrajes, cómics narrativos y arte conceptual."
+    />
+    <meta property="og:title" content="Mini-Estudio Digital de Gab | Portafolio de Animación 2D" />
+    <meta
+      property="og:description"
+      content="Explora el mini-estudio interactivo de animación 2D de Gabriela M. Cintrón: tráileres de cortometrajes, cómics narrativos y arte conceptual."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- =========================================================================
+         SECTION 1: EASY VISUAL STYLE EDITOR (COLORS, SIZES & SPACING)
+         Edit any value inside ":root { ... }" below!
+         - Colors use hex codes like #FDE491
+         - Sizes use pixels like 24px or 18px
+         ========================================================================= -->
+    <style id="easy-style-config">
+      :root {
+        /* --- Studio Palette --- */
+        --bg-cream: #FDF3E8;
+        --ui-yellow: #FFCD86;
+        --ui-yellow-hover: #fae07f;
+        --ui-border-peach: #E79D57;
+        --ui-inner-cream: #FFF8E7;
+        --ui-text-dark: #4C3122;
+        --ui-link-hover: #994726;
+
+        /* --- Cohesive UI Button & Hover Popup Sizes (1.5x Studio Scale) --- */
+        --btn-font-size: 24px;
+        --btn-padding-y: 18px;
+        --btn-padding-x: 34px;
+        --btn-radius: 32px;
+        --btn-border-width: 7px;
+        --btn-gap: 14px;
+        --btn-icon-size: 28px;
+        --btn-dot-size: 15px;
+
+        /* --- Fullscreen Button Size --- */
+        --fullscreen-padding: 18px;
+
+        /* --- Distance from Screen Edges --- */
+        --main-room-edge-offset: 36px;   /* Main Base exit & fullscreen inset */
+        --subview-edge-offset: 28px;     /* Gallery, Narratives & Computer return buttons */
+
+        /* --- UI Button, Popup & Modal Animation Slots (Baseline: No Motion Yet) --- */
+        --ui-anim-speed: 0s;             /* Hover/click speed (e.g. 0.25s) */
+        --ui-bounce-curve: ease;         /* Timing curve (e.g. cubic-bezier(0.34, 1.56, 0.64, 1)) */
+        --btn-hover-x: 0px;              /* Hover left/right translate (e.g. 0px) */
+        --btn-hover-y: 0px;              /* Hover up/down translate (e.g. -5px) */
+        --btn-hover-scale: 1;            /* Hover scale (e.g. 1.06) */
+        --btn-click-squish: 1;           /* Click scale (e.g. 0.94) */
+        --btn-idle-speed: 0s;            /* Idle loop duration (e.g. 2.4s) */
+        --btn-idle-float-y: 0px;         /* Idle up/down translate (e.g. -6px) */
+        --btn-idle-squash-x: 1;          /* Idle squash width (e.g. 1.06) */
+        --btn-idle-squash-y: 1;          /* Idle squash height (e.g. 0.94) */
+        --btn-idle-stretch-x: 1;         /* Idle stretch width (e.g. 0.96) */
+        --btn-idle-stretch-y: 1;         /* Idle stretch height (e.g. 1.06) */
+        --popup-enter-speed: 0s;         /* Hover popup duration (e.g. 0.28s) */
+        --popup-start-scale: 1;          /* Popup start scale (e.g. 0.8) */
+        --popup-slide-y: 0px;            /* Popup start Y offset (e.g. 12px) */
+        --popup-start-opacity: 1;        /* Popup start opacity (0 = fade in, 1 = solid) */
+        --modal-enter-speed: 0s;         /* Modal open duration (e.g. 0.32s) */
+        --modal-start-scale: 1;          /* Modal start scale (e.g. 0.88) */
+        --modal-slide-y: 0px;            /* Modal start Y offset (e.g. 18px) */
+        --modal-start-opacity: 1;        /* Modal start opacity (0 = fade in, 1 = solid) */
+
+        /* --- Unified Surface, Border, Radius & Shadow Tokens --- */
+        --ui-border-width-xs: 1px;
+        --ui-border-width-sm: 2px;
+        --ui-border-soft: color-mix(in srgb, var(--ui-border-peach) 45%, transparent);
+        --ui-divider-color: color-mix(in srgb, var(--ui-border-peach) 55%, transparent);
+        --ui-surface-frame: color-mix(in srgb, var(--bg-cream) 72%, transparent);
+        --ui-radius-sm: 12px;
+        --ui-radius-md: 16px;
+        --ui-radius-lg: 24px;
+        --ui-shadow-sm: 0 10px 24px color-mix(in srgb, var(--ui-text-dark) 14%, transparent);
+        --ui-shadow-md: 0 14px 30px color-mix(in srgb, var(--ui-text-dark) 18%, transparent);
+        --ui-shadow-lg: 0 22px 46px color-mix(in srgb, var(--ui-text-dark) 26%, transparent);
+        --ui-backdrop-modal: rgba(0, 0, 0, 0.42);
+        --ui-backdrop-stories: rgba(0, 0, 0, 0.2);
+      }
+
+      @media (max-width: 640px) {
+        :root {
+          --btn-font-size: 16px;
+          --btn-padding-y: 9px;
+          --btn-padding-x: 16px;
+          --btn-radius: 22px;
+          --btn-border-width: 4px;
+          --btn-gap: 8px;
+          --btn-icon-size: 20px;
+          --btn-dot-size: 10px;
+          --fullscreen-padding: 10px;
+          --main-room-edge-offset: 14px;
+          --subview-edge-offset: 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app-shell">
+      <!-- LAYER 0: THE VOID (Three.js 2.5D Room Canvas) -->
+      <div id="void-canvas-container"></div>
+
+      <!-- WebGL Unavailable / Context Lost Fallback -->
+      <div id="webgl-fallback" class="hidden" role="alert">
+        <div class="webgl-fallback-card">
+          <p id="webgl-fallback-text">La vista 3D del estudio no pudo iniciar en este navegador o contexto gráfico.</p>
+          <button id="webgl-retry-btn" class="status-retry-btn" type="button">recargar estudio</button>
+        </div>
+      </div>
+
+      <!-- Status / Loading / Error Banner -->
+      <div id="studio-status-banner" class="hidden" role="status" aria-live="polite">
+        <span id="studio-status-text">cargando arte del estudio...</span>
+        <button id="studio-status-retry" class="status-retry-btn hidden" type="button">reintentar</button>
+      </div>
+
+      <!-- Top-Left Dock: Language Switcher + Ambient Beach Audio + Computer Trailer Controls -->
+      <div id="studio-top-left-dock">
+        <div id="studio-utility-bar">
+          <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Cambiar idioma">
+            <button id="lang-btn-es" class="lang-btn is-active" type="button" aria-pressed="true">ES</button>
+            <button id="lang-btn-en" class="lang-btn" type="button" aria-pressed="false">EN</button>
+          </div>
+
+          <span class="utility-divider" aria-hidden="true"></span>
+
+          <button
+            id="beach-audio-btn"
+            class="beach-toggle-btn"
+            type="button"
+            aria-pressed="true"
+            title="Silenciar sonido ambiental de playa"
+          >
+            <svg id="icon-beach-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0" />
+              <path d="M2 17c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0" />
+              <circle cx="17" cy="6" r="2.2" />
+            </svg>
+            <svg id="icon-beach-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0" />
+              <line x1="4" y1="4" x2="20" y2="20" />
+            </svg>
+            <span id="beach-audio-label">playa: sí</span>
+          </button>
+        </div>
+
+        <div id="computer-audio-wrap" class="hidden">
+          <div class="audio-bar">
+            <button id="video-mute-btn" class="audio-mute-btn" title="activar sonido" type="button">
+              <svg id="icon-vol-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+              <svg id="icon-vol-on" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span id="video-mute-label">activar sonido</span>
+            </button>
+
+            <span class="audio-divider"></span>
+
+            <div class="volume-controls">
+              <button id="vol-down-btn" class="vol-step-btn" type="button" title="bajar volumen" aria-label="bajar volumen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <input id="volume-slider" type="range" min="0" max="100" step="5" value="0" aria-label="volumen" />
+              <button id="vol-up-btn" class="vol-step-btn" type="button" title="subir volumen" aria-label="subir volumen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <span id="volume-readout">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER 2: THE GLASS HUD (Hover Popups & Navigation Buttons) -->
+      <div id="hover-desk" class="studio-popup hidden">
+        <span class="pulse-dot"></span>
+        <span id="label-desk-popup">animación y animatic</span>
+      </div>
+
+      <div id="hover-chill" class="studio-popup hidden">
+        <span class="pulse-dot"></span>
+        <span id="label-chill-popup">narrativas y personajes</span>
+      </div>
+
+      <div id="hover-gallery" class="studio-popup hidden">
+        <span class="pulse-dot"></span>
+        <span id="label-gallery-popup">galería</span>
+      </div>
+
+      <div id="hover-door" class="studio-popup hidden">
+        <span class="pulse-dot"></span>
+        <span id="label-door-popup">haz clic para explorar el mini-estudio</span>
+      </div>
+
+      <!-- Door Base: Touch/Keyboard Enter + Bottom-Center "about me" -->
+      <div id="door-enter-wrap">
+        <button id="door-enter-btn" class="studio-btn studio-btn-compact" type="button">
+          <span class="pulse-dot"></span>
+          <span id="label-door-enter">haz clic para explorar el mini-estudio</span>
+        </button>
+      </div>
+
+      <div id="door-about-wrap">
+        <button id="door-about-btn" class="studio-btn" type="button" title="sobre mí">
+          <span class="pulse-dot"></span>
+          <span id="label-door-about">sobre mí</span>
+        </button>
+      </div>
+
+      <!-- Main Base: Touch/Keyboard Zone Links + Bottom-Left "exit" -->
+      <nav id="room-quick-nav" class="quick-nav-bar hidden" aria-label="zonas del estudio">
+        <button id="room-nav-desk" class="studio-btn studio-btn-compact" type="button">animación y animatic</button>
+        <button id="room-nav-gallery" class="studio-btn studio-btn-compact" type="button">galería</button>
+        <button id="room-nav-chill" class="studio-btn studio-btn-compact" type="button">narrativas y personajes</button>
+      </nav>
+
+      <div id="room-exit-wrap" class="hidden">
+        <button id="room-exit-btn" class="studio-btn" type="button" title="salir">
+          <svg class="chevron-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span id="label-room-exit">salir</span>
+        </button>
+      </div>
+
+      <!-- Top-Right: Fullscreen Toggle -->
+      <div id="fullscreen-wrap">
+        <button id="fullscreen-btn" type="button" title="Pantalla completa (F)" aria-label="Pantalla completa (F)">
+          <svg id="icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          <svg id="icon-minimize" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+
+      <!-- Computer Base HUD -->
+      <div id="computer-hud" class="hidden">
+
+        <div id="computer-desc-box">
+          <div class="computer-desc-title-row">
+            <div class="computer-desc-title-left">
+              <span class="pulse-dot-sm"></span>
+              <h3 id="computer-video-title" class="computer-desc-title"></h3>
+            </div>
+            <button
+              id="computer-desc-toggle-btn"
+              class="desc-collapse-btn"
+              type="button"
+              aria-expanded="true"
+              aria-controls="computer-desc-inner"
+              title="ocultar"
+            >
+              <span id="computer-desc-toggle-label">ocultar</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div id="computer-desc-inner" class="computer-desc-inner">
+            <p id="computer-video-info" class="computer-desc-text"></p>
+          </div>
+          <div class="computer-arrows-row">
+            <button id="prev-video-btn" class="circle-arrow-btn" type="button" title="video anterior" aria-label="video anterior">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span id="video-counter" class="hud-counter">1 / 2</span>
+            <button id="next-video-btn" class="circle-arrow-btn" type="button" title="siguiente video" aria-label="siguiente video">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="subview-return-wrap">
+          <button id="computer-return-btn" class="studio-btn" type="button" title="volver al estudio">
+            <svg class="chevron-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span class="label-return-room">volver al estudio</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Base HUD -->
+      <div id="gallery-hud" class="hidden">
+        <nav id="gallery-quick-nav" class="quick-nav-bar" aria-label="obras de la galería"></nav>
+        <div class="subview-return-wrap">
+          <button id="gallery-return-btn" class="studio-btn" type="button" title="volver al estudio">
+            <svg class="chevron-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span class="label-return-room">volver al estudio</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Narratives Base HUD -->
+      <div id="narratives-hud" class="hidden">
+        <div id="narratives-view-stories-wrap">
+          <button id="narratives-view-stories-btn" class="studio-btn" type="button" title="ver historias">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span id="label-view-stories">ver historias</span>
+          </button>
+        </div>
+
+        <div id="narratives-return-wrap" class="subview-return-wrap">
+          <button id="narratives-return-btn" class="studio-btn" type="button" title="volver al estudio">
+            <svg class="chevron-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span class="label-return-room">volver al estudio</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- LAYER 1: THE DOM MATRIX (Content Modals) -->
+      <!-- About Me Modal -->
+      <div id="about-me-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="about-me-heading">
+        <div id="about-me-card" class="modal-card">
+          <div class="about-me-header">
+            <h2 id="about-me-heading" class="about-me-title">sobre mí</h2>
+            <button id="about-me-close-btn" class="modal-x-btn about-me-x-btn" type="button" title="Cerrar" aria-label="Cerrar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="about-me-box">
+            <p id="about-me-bio" class="about-me-bio"></p>
+            <img id="about-me-avatar-img" class="about-me-avatar" alt="avatar" />
+          </div>
+          <p id="about-me-email" class="about-me-email"></p>
+        </div>
+      </div>
+
+      <!-- Gallery Detail Modal -->
+      <div id="gallery-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gallery-detail-title">
+        <div id="gallery-modal-layout" class="gallery-modal-layout">
+          <button id="gallery-prev-btn" class="gallery-nav-btn" type="button" title="imagen anterior" aria-label="imagen anterior">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <div class="gallery-center-col">
+            <div class="modal-card">
+              <div class="modal-top-bar">
+                <span id="gallery-detail-counter" class="modal-counter">1 / 3</span>
+                <button id="gallery-detail-close-btn" class="modal-x-btn" type="button" title="Cerrar" aria-label="Cerrar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="gallery-img-frame">
+                <p id="gallery-img-status" class="media-status-msg hidden">cargando obra...</p>
+                <img id="gallery-detail-img" alt="obra de galería" referrerPolicy="no-referrer" />
+              </div>
+              <h3 id="gallery-detail-title"></h3>
+            </div>
+
+            <div class="gallery-info-card">
+              <p id="gallery-detail-info"></p>
+            </div>
+          </div>
+
+          <button id="gallery-next-btn" class="gallery-nav-btn" type="button" title="siguiente imagen" aria-label="siguiente imagen">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Narratives Split-Screen Stories Modal -->
+      <div id="stories-modal" class="modal-backdrop stories-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="story-title">
+        <div id="stories-wrapper" class="stories-wrapper">
+          <div class="stories-grid">
+            <div class="story-left-panel">
+              <div class="story-header-row">
+                <div class="story-header-text">
+                  <h2 id="story-title"></h2>
+                  <p id="story-subheading"></p>
+                </div>
+                <button id="stories-close-btn" class="modal-x-btn" type="button" title="Cerrar" aria-label="Cerrar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="story-synopsis-box">
+                <p id="story-synopsis"></p>
+              </div>
+            </div>
+
+            <div class="story-right-panel">
+              <div id="story-slide-stage"></div>
+              <div class="story-image-controls">
+                <button id="story-img-prev-btn" class="circle-arrow-btn" type="button" title="imagen anterior" aria-label="imagen anterior">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <span id="story-img-counter" class="hud-counter">1 / 1</span>
+                <button id="story-img-next-btn" class="circle-arrow-btn" type="button" title="siguiente imagen" aria-label="siguiente imagen">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-switcher-bar">
+            <button id="story-prev-btn" class="story-switcher-pill" type="button" title="historia anterior" aria-label="historia anterior">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span id="story-counter" class="story-counter-badge">1 / 2</span>
+            <button id="story-next-btn" class="story-switcher-pill" type="button" title="siguiente historia" aria-label="siguiente historia">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offscreen Video Stage (Never display:none per Spatialgineers specs) -->
+      <div id="video-stage" class="offscreen-video-stage"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

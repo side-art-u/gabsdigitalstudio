@@ -1,0 +1,130 @@
+﻿SGX RANKED TRIALS — RÚBRICA Y PROTOCOLO OFICIAL: FASE 4 (GOLDEN MASTER & SGX SUMMIT)
+Organización: Spatialgineers LLC — SGX Guild
+Fase Operativa: Fase 4 — High-G Polish, SGX Summit & Golden Master
+Alcance: Evaluación de Cierre de Cohorte, Graduación de Ranked Trials y Elegibilidad hacia Rango Awakened
+ 
+1. Propósito de la Fase 4: De Prototipo Beta a Producto Comercial
+La Fase 4 marca la transición definitiva entre un prototipo funcional de prueba y un entregable de grado comercial listo para sostenerse frente a clientes reales, directores creativos e invitados de la industria durante el Spatialgineers Summit. Mientras que la Fase Beta evaluaba el ochenta por ciento de construcción e identificaba fallos estructurales, el Golden Master exige el cien por ciento de cohesión visual, estabilidad operativa y claridad comercial.
+1.1 El Mandato de Code Freeze (Estabilidad sobre Ambición)
+En esta etapa final se detiene la experimentación descontrolada y entra en vigor la estabilización estricta del proyecto. Queda prohibido agregar mecánicas improvisadas de última hora que comprometan el flujo principal en vivo. El trabajo técnico debe concentrarse en optimizar tiempos de carga, depurar colisiones o texturas, aprovechar la totalidad del espacio en pantalla, pulir el contraste cromático y garantizar cero fallos críticos durante la demostración.
+1.2 De Muestra Individual a Sistema Reutilizable B2B
+En Spatialgineers no evaluamos galerías escolares ni páginas estáticas. Cada Initiate debe demostrar y vender el sistema o arquitectura subyacente que construyó —ya sea un motor de transmisión remota de ejecutables, un visor de auditoría tridimensional, un entorno gamificado por capas o un sistema espacial de narrativa interactiva— explicando con precisión cómo esa misma infraestructura resuelve problemas para otras marcas, estudios o industrias.
+1.3 Defensa en el Summit y Entrega Final del Golden Master
+El cierre consta de dos momentos conectados: primero, la defensa pública en vivo durante las jornadas del Spatialgineers Summit; segundo, la ventana final de ajuste post-evento para integrar cualquier corrección puntual señalada por la directiva antes de congelar el enlace definitivo en el directorio oficial del Grimorio.
+ 
+2. Estructura Oficial de Defensa en Vivo — Los 5 Beats (5:00 Minutos)
+Cada presentación en vivo dispone de un bloque estricto e improrrogable de cinco minutos (5:00) seguido de cuatro minutos (4:00) de preguntas directas y escrutinio técnico por parte de los Guild Masters y evaluadores invitados. El discurso y la demostración deben cubrir obligatoriamente los siguientes cinco bloques secuenciales:
+
+
+Beat / Bloque
+	Tiempo
+	Ejecución Requerida en Pantalla y Voz
+ 
+	Beat 1: Hook Comercial
+	0:00 – 0:30
+	Ejecución limpia de la ecuación oficial: "Soy [Nombre], resuelvo [Problema claro] mediante/a través de [Pilares SGX], creando [Solución]". Cero preámbulos, cero oraciones de relleno y prohibición absoluta de los términos "portafolio" o "página web estática".
+	Beat 2: Golden Master en Vivo
+	0:30 – 2:30
+	Recorrido fluido de principio a fin sobre la versión más reciente del proyecto en producción. Interfaz a pantalla completa, iluminación y contraste depurados, activos integrados al cien por ciento y mecánicas interactivas operando sin bloqueos.
+	Beat 3: Arquitectura y Escala B2B
+	2:30 – 3:30
+	Desglose claro del sistema construido: cómo funciona por dentro, cómo dirigió a la inteligencia artificial y al servidor de contexto sin perder dominio del código, y en qué otros escenarios comerciales o industrias se reutiliza la solución.
+	Beat 4: Benchmark y Pulido Final
+	3:30 – 4:15
+	Evidencia concreta de optimización respecto a la Fase Beta: métricas de rendimiento (cuadros por segundo, carga ágil, concurrencia de usuarios en transmisión remota), adaptación móvil cuando aplique y resolución de los señalamientos previos.
+	Beat 5: Postura Profesional
+	4:15 – 5:00
+	Cierre con criterio propio respondiendo a la disyuntiva planteada por la dirección (crear sin cobrar versus cobrar sin crear), conectando su motivación real con el estándar operativo que exige la siguiente etapa del Gremio.
+	 
+3. Matriz Maestra de Auditoría — SGX Guild Radar (35 Puntos)
+La evaluación del Golden Master se califica sobre una matriz objetiva de treinta y cinco (35) factores binarios (Cumple = 1 punto / No cumple = 0 puntos), distribuidos equitativamente en cinco criterios para cada uno de los siete pilares del Radar SGX. Estos resultados actualizan directamente los ejes troncales de Rigor de Ingeniería, Destreza Técnica, Visión y Narrativa y Autonomía dentro del Grimorio:
+
+
+Pilar del Radar (5 Pts c/u)
+	Criterios Binarios de Auditoría Golden Master (1 Punto por Criterio)
+ 
+	1. Rigor Ingenieril
+(5 Puntos)
+	1. Entregó el enlace público operativo y mantuvo su perfil oficial del Summit actualizado antes del cierre establecido.
+2. Ejecutó la demostración sobre la versión final real (cero versiones desactualizadas, repositorios sin sincronizar o enlaces de edición rotos).
+3. Completó su defensa dentro del límite exacto de 5:00 minutos cubriendo los cinco Beats obligatorios.
+4. Respetó el mandato de Code Freeze sin bloqueos críticos, pantallas en blanco ni caídas de ejecución en vivo.
+5. Implementó de forma verificable todas las correcciones técnicas y visuales señaladas por la directiva en la revisión Beta.
+	2. Destreza Técnica
+(5 Puntos)
+	1. Carga ágil en navegador o presentación de métricas claras de rendimiento, cuadros por segundo y capacidad de concurrencia en arquitecturas de transmisión.
+2. Fidelidad visual al cien por ciento según sus pilares asignados (relieve, mapas normales, subdivisiones, profundidad espacial, físicas o paralaje limpio).
+3. Aprovechamiento completo del área de pantalla y adaptación funcional en dispositivos móviles cuando corresponde a la naturaleza del sistema.
+4. Contraste cromático legible e integración coherente de ventanas, menús e interfaces dentro del universo visual del proyecto.
+5. Evolución técnica contundente y medible en comparación con las entregas de Fase Alfa y Fase Beta.
+	3. Visión y Narrativa
+(5 Puntos)
+	1. Ejecutó la ecuación del pitch en el orden exacto, en menos de 30 segundos y sin utilizar vocabulario prohibido.
+2. Coherencia absoluta entre la dirección estética declarada, la paleta de colores y la sensación inmersiva de la experiencia.
+3. Demostró visión de producto comercial explicando cómo terceros o clientes empresariales reutilizarían su sistema.
+4. Recorrido de usuario intuitivo con objetivos claros de exploración, retroalimentación interactiva o condiciones de victoria y progresión.
+5. Articuló con autenticidad y madurez estratégica su postura sobre creación artística frente a remuneración comercial.
+	4. Comunicación
+(5 Puntos)
+	1. Mantuvo seguimiento proactivo por correo electrónico tratando a la dirección bajo estándar real de cliente durante las semanas de cierre.
+2. Estructuró sus mensajes escritos con contexto claro, precisión ejecutiva y apoyo eficiente de herramientas de inteligencia artificial.
+3. Expuso con seguridad verbal y claridad comercial, traduciendo conceptos complejos a lenguaje comprensible sin divagar.
+4. Respondió las preguntas de presión en vivo yendo directo a la raíz técnica o estratégica sin rodeos.
+5. Cumplió con la documentación pública de su progreso (Build in Public) utilizando las etiquetas colaborativas oficiales.
+	5. Respeto
+(5 Puntos)
+	1. Puntualidad estricta y entorno listo para compartir pantalla de inmediato al ser convocado.
+2. Atención activa y respaldo profesional hacia las presentaciones y defensas de sus compañeros de cohorte.
+3. Asumió responsabilidad total ante fallos o señalamientos sin excusarse ni culpar a la inteligencia artificial o a activos externos.
+4. Respetó la confidencialidad y directrices del servidor de contexto del Gremio sin copiar la identidad visual de Spatialgineers.
+5. Mantuvo porte, vocabulario y disposición profesional a la altura de un evento abierto ante la industria.
+	6. Confianza
+(5 Puntos)
+	1. Correspondencia sólida entre los avances reportados durante la semana y el producto real mostrado en tarima.
+2. El sistema resiste interacción directa en vivo sin depender de rutas frágiles o funciones simuladas.
+3. Temple bajo presión para resolver o explicar cualquier imprevisto en tiempo real sin congelarse.
+4. Criterio técnico demostrado para auditar, refutar y filtrar respuestas de la inteligencia artificial antes de integrarlas.
+5. Calidad integral suficiente para presentar el sistema ante un cliente corporativo real sin comprometer la reputación del estudio.
+	7. Independencia
+(5 Puntos)
+	1. Dominio práctico de su base de código para localizar variables, ajustar parámetros y explicar la causa raíz de su lógica.
+2. Capacidad comprobada para destrabar problemas utilizando el Grimorio, cuadernos de contexto y herramientas del ecosistema sin supervisión constante.
+3. Ingeniería recursiva libre de gastos personales innecesarios (filosofía de crear soluciones propias en lugar de pagar para ganar).
+4. Gestión inteligente del alcance y reutilización eficiente de recursos para entregar a tiempo sin sacrificar el núcleo del proyecto.
+5. Ejecución autónoma de principio a fin en la recta final operando como especialista independiente y no como estudiante pasivo.
+	 
+4. Graduación, Shadow Realm y Reglas Reales de Ascenso a Awakened
+Es fundamental distinguir entre graduarse del ciclo de pruebas y ascender de rango dentro del Gremio. En Spatialgineers nadie sube de rango por una sola nota aislada en el último día; el sistema evalúa tanto el cierre del entregable como la trayectoria matemática acumulada durante todo el proceso.
+4.1 Umbral Mínimo de Graduación: 25 / 35 Puntos (Certificado de Supervivencia)
+Para aprobar formalmente el Golden Master y graduarse de los Ranked Trials, todo Initiate debe alcanzar un mínimo estricto de veinticinco sobre treinta y cinco puntos (25/35) en la Matriz Maestra de Auditoría, además de entregar el repositorio final depurado en la ventana post-evento. Quienes alcancen este umbral mínimo aseguran su Certificado Oficial de Supervivencia de los Ranked Trials, el cual acredita el cumplimiento de las horas, el rigor del proceso y desbloquea ventajas operativas para ciclos futuros, independientemente de si ascienden o no de rango en esta ronda.
+4.2 Condición de Elegibilidad: Salida del Shadow Realm
+Terminar la competencia dentro del Shadow Realm bloquea automáticamente cualquier posibilidad de ascenso de rango. Los participantes que se encuentren en dicho estado deben haber logrado su salida bajo las dos vías oficiales establecidas por la dirección: obtener noventa por ciento o más (32/35 puntos) de manera directa, u obtener entre setenta y cinco y ochenta y nueve por ciento (27 a 31 puntos) acompañado de un voto unánime de respeto por parte del cohorte y la validación final del Guild Master.
+4.3 El Ascenso a Awakened: Growth Factor y Rank-Up Viability
+Alcanzar 25/35 o incluso una calificación alta en la presentación final no garantiza por sí solo el ascenso a Awakened. La promoción a la siguiente fase se determina exclusivamente mediante las dos ecuaciones estructurales del sistema en el Grimorio:
+* Factor de Crecimiento (Growth Factor): Mide la velocidad real de evolución del Initiate multiplicando su desempeño acumulado en los tres ejes técnicos troncales (Rigor de Ingeniería × Destreza Técnica × Visión Narrativa), escalado por la proporción de los seis pilares del ecosistema SGX que logra ejecutar con solvencia, su multiplicador de experiencia acumulada en misiones y el factor de tiempo transcurrido en el Gremio.
+* Viabilidad de Ascenso (Rank-Up Viability): Determina qué tan listo está el talento para operar en producción real sin drenar supervisión directiva. Toma el Growth Factor y lo pondera directamente contra su índice de Autonomía Operativa (integrado por la triada universal de Comunicación, Respeto y Confianza multiplicada por su Independencia de Ejecución), su evaluación cruzada de compañerismo (Peer Review) y el factor competitivo de su posición final en el Ranking del Cohorte.
+
+
+Resultado al Cierre
+	Criterio Determinante
+	Implicación en el Ecosistema SGX
+ 
+	Ascenso a Rango Awakened
+	Graduación aprobada (mínimo 25/35), fuera del Shadow Realm, y umbral superior en Growth Factor + Rank-Up Viability.
+	Ingreso a la fase de producción intensiva de alto volumen en herramientas nativas rumbo al rango Specialist.
+	Graduado con Certificado de Supervivencia
+	Puntaje igual o mayor a 25/35 en el Golden Master, sin alcanzar el corte competitivo de Rank-Up Viability.
+	Acredita oficialmente los Ranked Trials, conserva su rango Initiate activo y obtiene beneficios para el próximo ciclo de pruebas.
+	No Graduado / Retención en Ciclo
+	Puntaje inferior a 25/35 en el Golden Master o permanencia definitiva en el Shadow Realm al cierre.
+	No acredita la fase actual ni asciende de rango; debe reestructurar fundamentos antes de aspirar a una nueva evaluación.
+	 
+5. Checklist Obligatorio Pre-Defensa para el Initiate
+* Perfil del Evento Completo: Solicitud de Initiate aprobada, tarjeta activa y enlace con el pitch comercial actualizado sin errores de recorte.
+* Verificación de Versión en Vivo: Confirmar en una ventana de incógnito que el enlace público carga la última versión compilada del proyecto y que todos los activos muestran sus texturas e iluminación correctas.
+* Ensayo con Cronómetro: Practicar los cinco Beats con reloj visible para cerrar antes del minuto 5:00 sin omitir arquitectura, métricas de optimización ni la pregunta final de postura profesional.
+* Control del Código Fuente: Tener identificado el bloque de parámetros editables para ejecutar ajustes inmediatos si un evaluador lo solicita durante las preguntas.
+* Comunicación de Cierre Activa: Haber mantenido el hilo de actualizaciones profesionales por correo con la dirección sin incurrir en silencios mayores a una semana.
+ 
+Ingeniando Imaginación, Construyendo Realidades.
+Danelson Maldonado & Ricardo Hernández — Guild Masters, Spatialgineers LLC

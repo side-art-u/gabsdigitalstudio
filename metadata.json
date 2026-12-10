@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Digital Mini-Studio - V1",
+  "description": "A digital mini-studio meant to showcase works throughout different steps of the creative pipeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
