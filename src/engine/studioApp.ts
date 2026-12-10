@@ -46,6 +46,13 @@ interface PopupCacheEntry {
   el: HTMLElement;
 }
 
+function resolveAssetUrl(url: string): string {
+  if (!url || !url.startsWith('/') || url.startsWith('//')) return url;
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${url.slice(1)}`;
+}
+
 function readInitialLanguage(): LanguageCode {
   try {
     const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -78,7 +85,7 @@ export function initStudioApp(): void {
   aboutAvatarImg.onload = () => {
     aboutAvatarImg.classList.remove('hidden');
   };
-  aboutAvatarImg.src = STUDIO_CONFIG.aboutMe.avatarImage;
+  aboutAvatarImg.src = resolveAssetUrl(STUDIO_CONFIG.aboutMe.avatarImage);
 
   // --- Application State ---
   const appState: {
@@ -301,11 +308,13 @@ export function initStudioApp(): void {
       }
     };
 
+    const srcUrl = resolveAssetUrl(entry.src);
+    const fallbackUrl = entry.fallback ? resolveAssetUrl(entry.fallback) : undefined;
     let texture!: THREE.Texture;
     const startLoad = (): void => {
       markLoadStart();
       texture = loader.load(
-        entry.src,
+        srcUrl,
         (tex) => {
           applyMeta(tex);
           markLoadDone();
@@ -314,9 +323,9 @@ export function initStudioApp(): void {
         },
         undefined,
         () => {
-          if (entry.fallback && entry.fallback !== entry.src) {
+          if (fallbackUrl && fallbackUrl !== srcUrl) {
             loader.load(
-              entry.fallback,
+              fallbackUrl,
               (tex) => {
                 applyMeta(tex);
                 if (texture) {
@@ -497,13 +506,15 @@ export function initStudioApp(): void {
         alphaMasks[key] = null;
       }
     };
+    const srcUrl = resolveAssetUrl(entry.src);
+    const fallbackUrl = entry.fallback ? resolveAssetUrl(entry.fallback) : undefined;
     img.onerror = () => {
-      if (!triedFallback && entry.fallback) {
+      if (!triedFallback && fallbackUrl) {
         triedFallback = true;
-        img.src = entry.fallback;
+        img.src = fallbackUrl;
       }
     };
-    img.src = entry.src;
+    img.src = srcUrl;
   }
   cacheAlphaMask(STUDIO_CONFIG.sceneImages.deskLayer, 'desk');
   cacheAlphaMask(STUDIO_CONFIG.sceneImages.chillLayer, 'chill');
@@ -553,7 +564,7 @@ export function initStudioApp(): void {
   const videoStage = byId('video-stage');
   const videoEntries: VideoEntry[] = STUDIO_CONFIG.computerVideos.map((cfg, idx) => {
     const videoEl = document.createElement('video');
-    videoEl.src = cfg.src;
+    videoEl.src = resolveAssetUrl(cfg.src);
     videoEl.crossOrigin = 'anonymous';
     videoEl.loop = true;
     videoEl.muted = appState.isVideoMuted;
@@ -951,14 +962,19 @@ export function initStudioApp(): void {
     imgStatus.textContent = lbl('loadingGalleryImage');
     imgStatus.classList.remove('hidden');
 
+    const primaryUrl = resolveAssetUrl(item.imageSrc);
+    const fallbackUrl = item.fallbackSrc ? resolveAssetUrl(item.fallbackSrc) : '';
+    let triedFallback = false;
+
     imgEl.onload = () => {
       galleryImgFailed = false;
       imgStatus.classList.add('hidden');
       imgEl.classList.remove('hidden');
     };
     imgEl.onerror = () => {
-      if (item.fallbackSrc && imgEl.src !== item.fallbackSrc) {
-        imgEl.src = item.fallbackSrc;
+      if (!triedFallback && fallbackUrl && fallbackUrl !== primaryUrl) {
+        triedFallback = true;
+        imgEl.src = fallbackUrl;
       } else {
         galleryImgFailed = true;
         imgEl.classList.add('hidden');
@@ -966,7 +982,7 @@ export function initStudioApp(): void {
         imgStatus.classList.remove('hidden');
       }
     };
-    imgEl.src = item.imageSrc;
+    imgEl.src = primaryUrl;
     renderGalleryDetailText();
     modal.classList.remove('hidden');
     syncModalFocus(modal, true, byId('gallery-detail-close-btn'));
@@ -1069,7 +1085,7 @@ export function initStudioApp(): void {
         statusMsg.dataset.storyStatus = 'failed';
         statusMsg.textContent = lbl('pageLoadFailed');
       };
-      img.src = src;
+      img.src = resolveAssetUrl(src);
       wrap.appendChild(statusMsg);
       wrap.appendChild(img);
       return wrap;

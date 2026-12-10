@@ -379,8 +379,8 @@ export const STUDIO_CONFIG: StudioConfig = {
       en: 'About Me'
     },
     bio: {
-      es: 'Soy Gabriela Cintrón, y resuelvo la falta de representación puertorriqueña en el mundo de la animación 2D, creando nuevas narrativas centradas en temas universales que involucran aspectos puertorriqueños como ambiente natural, pero presente, mediante los pilares de Story, System y Showcase. Creé una experiencia web interactiva donde puedes explorar un estudio digital para conocer qué aporto con mis obras y quién soy como artista.',
-      en: "I'm Gabriela Cintrón, and I address the lack of Puerto Rican representation in 2D animation by creating new narratives centered on universal themes that weave Puerto Rican cultural and natural elements organically into the world through Story, System, and Showcase. I built this interactive web experience so visitors can explore a digital mini-studio to discover what I bring through my work and who I am as an artist."
+      es: 'Soy Gabriela Cintrón, resuelvo que los artistas puertorriqueños pasen desapercibidos ante los estudios por no poder mostrar quiénes son en los primeros segundos, a través de SGX.Story y SGX.System, creando un estudio digital interactivo que presenta a un artista, su voz y su cultura de forma clara y memorable.',
+      en: "I am Gabriela Cintrón. I address the issue of Puerto Rican artists going unnoticed by studios—often because they fail to convey who they are within the first few seconds—by using SGX.Story and SGX.System to create an interactive digital studio that presents the artist, their voice, and their culture in a clear and memorable way."
     },
     avatarImage: 'https://static.wixstatic.com/media/84c44d_7545a791e6c7484d96b1db978519a100~mv2.png',
     email: {
