@@ -380,7 +380,7 @@ export const STUDIO_CONFIG: StudioConfig = {
     },
     bio: {
       es: 'Soy Gabriela Cintrón, y resuelvo el problema donde los artistas puertorriqueños pasen desapercibidos ante los estudios por no poder mostrar quiénes son en los primeros segundos, a través de los pilares SGX.Story, SGX.System y SGX.Showcase creando un estudio digital interactivo que presenta a un artista, su voz y su cultura de forma clara y memorable.',
-      en: "I am Gabriela Cintrón, and I address the issue of Puerto Rican artists going unnoticed by studios because they fail to convey who they are within the first few seconds—by using the SGX.Story, SGX.System, and SGX.Showcase pillars to create an interactive digital studio that presents the artist, their voice, and their culture in a clear and memorable way."
+      en: "I am Gabriela Cintrón, and I address the issue of Puerto Rican artists going unnoticed by studios because they fail to convey who they are within the first few seconds by using the SGX.Story, SGX.System, and SGX.Showcase pillars to create an interactive digital studio that presents the artist, their voice, and their culture in a clear and memorable way."
     },
     avatarImage: 'https://static.wixstatic.com/media/84c44d_7545a791e6c7484d96b1db978519a100~mv2.png',
     email: {
