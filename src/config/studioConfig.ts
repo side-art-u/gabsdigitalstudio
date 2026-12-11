@@ -379,8 +379,8 @@ export const STUDIO_CONFIG: StudioConfig = {
       en: 'About Me'
     },
     bio: {
-      es: 'Soy Gabriela Cintrón, resuelvo que los artistas puertorriqueños pasen desapercibidos ante los estudios por no poder mostrar quiénes son en los primeros segundos, a través de SGX.Story y SGX.System, creando un estudio digital interactivo que presenta a un artista, su voz y su cultura de forma clara y memorable.',
-      en: "I am Gabriela Cintrón. I address the issue of Puerto Rican artists going unnoticed by studios—often because they fail to convey who they are within the first few seconds—by using SGX.Story and SGX.System to create an interactive digital studio that presents the artist, their voice, and their culture in a clear and memorable way."
+      es: 'Soy Gabriela Cintrón, y resuelvo el problema donde los artistas puertorriqueños pasen desapercibidos ante los estudios por no poder mostrar quiénes son en los primeros segundos, a través de SGX.Story y SGX.System, creando un estudio digital interactivo que presenta a un artista, su voz y su cultura de forma clara y memorable.',
+      en: "I am Gabriela Cintrón, and I address the issue of Puerto Rican artists going unnoticed by studios because they fail to convey who they are within the first few seconds—by using SGX.Story and SGX.System to create an interactive digital studio that presents the artist, their voice, and their culture in a clear and memorable way."
     },
     avatarImage: 'https://static.wixstatic.com/media/84c44d_7545a791e6c7484d96b1db978519a100~mv2.png',
     email: {
@@ -638,7 +638,7 @@ export const STUDIO_CONFIG: StudioConfig = {
       imageSrc: '/assets/Mall Exterior.png',
       fallbackSrc: 'https://static.wixstatic.com/media/84c44d_868ee5b0cf514169be299c1b069b5419~mv2.png',
       infoText: {
-        es: 'El exterior del centro comercial embrujado donde ocurre la narrativa "Unfading Memories". Durante la creacion de la historia, ayudé con visualizar las ideas del escritor.',
+        es: 'El exterior del centro comercial embrujado donde la narrativa "Unfading Memories" toma lugar. Durante la creacion de la historia, ayudé con visualizar las ideas del escritor.',
         en: 'The exterior of the haunted mall in which the "Unfading Memories" narrative occurs. During the creation of the story, I helped with visualizing the writers ideas.',
       },
       transparent: false,
