@@ -3686,7 +3686,11 @@ ${snippet}`);
       refreshAllOverlays();
       renderDevBoxContent();
     },
-    logCurrentBlock
+    logCurrentBlock,
+    dispose: () => {
+      clearTimeout(copyFeedbackTimer);
+      copyFeedbackTimer = 0;
+    }
   };
 }
 
@@ -3835,6 +3839,8 @@ function initStudioApp() {
   const markSceneDirty = () => {
     sceneDirty = true;
   };
+  let isContextLost = false;
+  let isDisposed = false;
   try {
     renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,
@@ -3849,13 +3855,22 @@ function initStudioApp() {
     isWebGLAvailable = true;
     renderer.domElement.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
+      isContextLost = true;
+      if (animationFrameId !== 0) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      }
       byId("webgl-fallback-text").textContent = lbl("webglContextLost");
       byId("webgl-fallback").classList.remove("hidden");
     });
     renderer.domElement.addEventListener("webglcontextrestored", () => {
+      isContextLost = false;
       byId("webgl-fallback").classList.add("hidden");
       markSceneDirty();
-      renderer?.render(scene, camera);
+      renderScene();
+      if (!isDisposed && isWebGLAvailable && animationFrameId === 0) {
+        animate();
+      }
     });
   } catch {
     byId("webgl-fallback-text").textContent = lbl("webglUnavailable");
@@ -5410,6 +5425,10 @@ function initStudioApp() {
   const loopDurations = STUDIO_CONFIG.behavior.loopFrameDurationsMs;
   const loopTotalMs = loopDurations.reduce((a, b) => a + b, 0);
   function animate() {
+    if (isDisposed || isContextLost) {
+      animationFrameId = 0;
+      return;
+    }
     animationFrameId = requestAnimationFrame(animate);
     if (document.hidden) return;
     const hasOpenModal = appState.isAboutMeOpen || appState.galleryDetailIndex !== null || appState.isStoriesOpen;
@@ -5525,31 +5544,75 @@ function initStudioApp() {
       }
     }
   });
-  window.addEventListener("beforeunload", () => {
-    cancelAnimationFrame(animationFrameId);
+  const disposeStudio = () => {
+    if (isDisposed) return;
+    isDisposed = true;
+    if (animationFrameId !== 0) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = 0;
+    }
+    clearTimeout(suppressClickTimer);
+    suppressClickTimer = 0;
+    cornerEditor?.dispose?.();
     beachAudio.dispose();
+    const disposedTextures = new Set();
+    const disposedGeometries = new Set();
+    const disposedMaterials = new Set();
+    const disposeTexture = (tex) => {
+      if (!tex || disposedTextures.has(tex)) return;
+      disposedTextures.add(tex);
+      tex.dispose?.();
+    };
+    loopTextures.forEach(disposeTexture);
     videoEntries.forEach((entry) => {
       if (entry.frameCallbackId !== 0 && "cancelVideoFrameCallback" in entry.videoEl) {
         entry.videoEl.cancelVideoFrameCallback(entry.frameCallbackId);
         entry.frameCallbackId = 0;
       }
-      entry.videoEl.pause();
-      entry.videoEl.src = "";
-      entry.videoTex.dispose();
+      try {
+        entry.videoEl.pause();
+        entry.videoEl.removeAttribute("src");
+        entry.videoEl.load();
+      } catch {
+      }
+      disposeTexture(entry.videoTex);
     });
     scene.traverse((obj) => {
       const mesh = obj;
-      if (mesh.geometry) mesh.geometry.dispose();
+      if (mesh.geometry && !disposedGeometries.has(mesh.geometry)) {
+        disposedGeometries.add(mesh.geometry);
+        mesh.geometry.dispose();
+      }
       if (mesh.material) {
         const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
         mats.forEach((m) => {
+          if (!m || disposedMaterials.has(m)) return;
+          disposedMaterials.add(m);
           const basic = m;
-          if (basic.map) basic.map.dispose();
+          disposeTexture(basic.map);
+          disposeTexture(basic.alphaMap);
+          disposeTexture(basic.emissiveMap);
+          disposeTexture(basic.lightMap);
+          disposeTexture(basic.aoMap);
+          disposeTexture(basic.bumpMap);
+          disposeTexture(basic.normalMap);
+          disposeTexture(basic.specularMap);
+          disposeTexture(basic.envMap);
           m.dispose();
         });
       }
     });
-    if (renderer) renderer.dispose();
+    if (renderer) {
+      renderer.renderLists?.dispose?.();
+      renderer.dispose();
+    }
+  };
+  window.addEventListener("beforeunload", disposeStudio);
+  window.addEventListener("pagehide", disposeStudio);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && isDisposed) {
+      window.location.reload();
+    }
   });
   applyLanguage(appState.language);
   setView("DOOR");
