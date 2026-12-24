@@ -988,7 +988,7 @@ export function initStudioApp(): void {
     syncModalFocus(modal, true, byId('gallery-detail-close-btn'));
   }
 
-  const isMobileStoriesViewport = (): boolean => window.matchMedia('(max-width: 768px)').matches;
+  const isMobileStoriesViewport = (): boolean => window.matchMedia('(max-width: 1024px)').matches;
   let lastStoriesMobileMode = isMobileStoriesViewport();
 
   const getStorySlideCount = (story: (typeof STUDIO_CONFIG.narrativeStories)[number]): number =>

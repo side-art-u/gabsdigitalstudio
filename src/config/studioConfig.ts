@@ -435,9 +435,9 @@ export const STUDIO_CONFIG: StudioConfig = {
   // - toneMapped: true = uses global exposure | false = keeps exact raw sRGB colors
   sceneImages: {
     doorBase: {
-      src: '/assets/Door_Final_RENDER.png',
+      src: '/assets/Door_Base.png',
       fallback: 'https://static.wixstatic.com/media/84c44d_d5992faa860b4aa9aa8eb752fbf1bbdc~mv2.png',
-      brightness: 1.3,
+      brightness: 0.6,
       shadowLift: 0.4,
       toneMapped: true
     },
@@ -477,7 +477,7 @@ export const STUDIO_CONFIG: StudioConfig = {
     ],
     loopFallbackGif: 'https://static.wixstatic.com/media/84c44d_b7686b1dd4124a6f835a7f7dc04885f5~mv2.gif',
     computerBase: {
-      src: '/assets/anim_zone_base_render.png',
+      src: '/assets/Anim_Base.jpg',
       fallback: 'https://static.wixstatic.com/media/84c44d_4415070f37b34948b1ad85c277f210b2~mv2.jpg',
       brightness: 1.0,
       shadowLift: 0.0,
@@ -491,7 +491,7 @@ export const STUDIO_CONFIG: StudioConfig = {
       toneMapped: true
     },
     narrativesBase: {
-      src: '/assets/narr_zone_base_render_fixed_flag.jpg',
+      src: '/assets/Narrative_Base.png',
       fallback: 'https://static.wixstatic.com/media/84c44d_6d2e5c4fd696420f9a5f4f5a5c9d1bab~mv2.jpg',
       brightness: 1.0,
       shadowLift: 0.0,

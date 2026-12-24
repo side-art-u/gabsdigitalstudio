@@ -96,6 +96,7 @@
         --ui-backdrop-stories: rgba(0, 0, 0, 0.2);
       }
 
+      /* --- Mobile Sizes (<= 640px) --- */
       @media (max-width: 640px) {
         :root {
           --btn-font-size: 16px;
@@ -109,6 +110,23 @@
           --fullscreen-padding: 10px;
           --main-room-edge-offset: 14px;
           --subview-edge-offset: 12px;
+        }
+      }
+
+      /* --- Tablet Sizes (641px - 1024px) --- */
+      @media (min-width: 641px) and (max-width: 1024px) {
+        :root {
+          --btn-font-size: 19px;
+          --btn-padding-y: 12px;
+          --btn-padding-x: 22px;
+          --btn-radius: 26px;
+          --btn-border-width: 5px;
+          --btn-gap: 10px;
+          --btn-icon-size: 22px;
+          --btn-dot-size: 12px;
+          --fullscreen-padding: 13px;
+          --main-room-edge-offset: 22px;
+          --subview-edge-offset: 18px;
         }
       }
     </style>
